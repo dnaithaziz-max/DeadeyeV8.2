@@ -35,15 +35,9 @@ jobs:
           printf "APP_ABI := arm64-v8a\nAPP_PLATFORM := android-21\nAPP_STL := c++_static\nAPP_CPPFLAGS += -std=c++17\n" > jni/Application.mk
           printf "LOCAL_PATH := \$(call my-dir)\ninclude \$(CLEAR_VARS)\nLOCAL_MODULE := Deadeye\nLOCAL_SRC_FILES := main.cpp\nLOCAL_C_INCLUDES := \$(LOCAL_PATH)/include\nLOCAL_LDLIBS := -llog\ninclude \$(BUILD_SHARED_LIBRARY)\n" > jni/Android.mk
 
-      - name: Setup Android NDK
-        uses: nttld/setup-ndk@v1
-        with:
-          ndk-version: r25c
-          local-cache: true
-
       - name: Compile libDeadeye.so (arm64-v8a)
         run: |
-          ndk-build NDK_PROJECT_PATH=. APP_BUILD_SCRIPT=jni/Android.mk NDK_APPLICATION_MK=jni/Application.mk
+          "$ANDROID_NDK_LATEST_HOME/ndk-build" NDK_PROJECT_PATH=. APP_BUILD_SCRIPT=jni/Android.mk NDK_APPLICATION_MK=jni/Application.mk
 
       - name: Upload compiled .so artifact
         uses: actions/upload-artifact@v4

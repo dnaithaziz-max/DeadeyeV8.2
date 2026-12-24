@@ -13,12 +13,9 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Download AML and CLEO SDK headers
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          rm -rf jni/include jni/logger.cpp jni/config.cpp
-          gh repo clone RusJJ/AndroidModLoader -- --depth 1
-          gh repo clone AndroidModLoader/GTA_CLEOMod -- --depth 1
+          git clone --depth 1 https://github.com
+          git clone --depth 1 https://github.com
           mkdir -p jni/include
           cp -r AndroidModLoader/include/* jni/include/
           cp GTA_CLEOMod/cleo.h jni/include/cleo.h

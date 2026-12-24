@@ -12,10 +12,21 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Download AML and CLEO SDK headers
+      - name: Checkout AML SDK
+        uses: actions/checkout@v4
+        with:
+          repository: RusJJ/AndroidModLoader
+          path: AndroidModLoader
+
+      - name: Checkout CLEO SDK
+        uses: actions/checkout@v4
+        with:
+          repository: AndroidModLoader/GTA_CLEOMod
+          path: GTA_CLEOMod
+
+      - name: Prepare SDK headers
         run: |
-          git clone --depth 1 https://github.com
-          git clone --depth 1 https://github.com
+          rm -rf jni/include jni/logger.cpp jni/config.cpp
           mkdir -p jni/include
           cp -r AndroidModLoader/include/* jni/include/
           cp GTA_CLEOMod/cleo.h jni/include/cleo.h

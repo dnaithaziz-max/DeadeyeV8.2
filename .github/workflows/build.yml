@@ -16,13 +16,11 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          rm -rf jni/include jni/logger.cpp jni/config.cpp
           gh repo clone RusJJ/AndroidModLoader -- --depth 1
           gh repo clone AndroidModLoader/GTA_CLEOMod -- --depth 1
-          mkdir -p jni/include/mod
-          if [ -d "AndroidModLoader/include" ]; then cp -r AndroidModLoader/include/* jni/include/; fi
-          if [ -d "AndroidModLoader/mod" ]; then cp -f AndroidModLoader/mod/*.h jni/include/mod/ 2>/dev/null || true; fi
-          find AndroidModLoader -name "logger.cpp" -exec cp -f {} jni/ \;
-          find AndroidModLoader -name "config.cpp" -exec cp -f {} jni/ \;
+          mkdir -p jni/include
+          cp -r AndroidModLoader/include/* jni/include/
           cp GTA_CLEOMod/cleo.h jni/include/cleo.h
 
       - name: Setup Android NDK

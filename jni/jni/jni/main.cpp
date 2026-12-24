@@ -4,7 +4,7 @@
 #include <mod/config.h>
 #include <cleo.h>
 
-MYMODCFGNAME(net.custom.deadeye, Deadeye 64bit, 1.0, Custom, Deadeye)
+MYMODCFG(net.custom.deadeye, Deadeye 64bit, 1.0, Custom)
 
 BEGIN_DEPLIST()
     ADD_DEPENDENCY(net.rusjj.aml)
@@ -22,8 +22,9 @@ static int   gHudWidgetID = 37;
 static void LoadDeadeyeConfig()
 {
     ConfigEntry* pSlowMo = cfg->Bind("SlowMoSpeed", 0.25f, "Settings");
-    pSlowMo->Clamp(0.10f, 0.80f);
     gSlowMoSpeed = pSlowMo->GetFloat();
+    if (gSlowMoSpeed < 0.10f) gSlowMoSpeed = 0.10f;
+    if (gSlowMoSpeed > 0.80f) gSlowMoSpeed = 0.80f;
     delete pSlowMo;
 
     ConfigEntry* pMaxTargets = cfg->Bind("MaxTargets", 4, "Settings");
@@ -37,8 +38,9 @@ static void LoadDeadeyeConfig()
     delete pDuration;
 
     ConfigEntry* pRadius = cfg->Bind("ScanRadius", 55.0f, "Settings");
-    pRadius->Clamp(15.0f, 120.0f);
     gScanRadius = pRadius->GetFloat();
+    if (gScanRadius < 15.0f) gScanRadius = 15.0f;
+    if (gScanRadius > 120.0f) gScanRadius = 120.0f;
     delete pRadius;
 
     ConfigEntry* pWidget = cfg->Bind("HudWidgetID", 37, "Settings");

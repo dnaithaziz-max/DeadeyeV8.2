@@ -16,12 +16,14 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: RusJJ/AndroidModLoader
+          token: ""
           path: AndroidModLoader
 
       - name: Checkout CLEO SDK
         uses: actions/checkout@v4
         with:
           repository: AndroidModLoader/GTA_CLEOMod
+          token: ""
           path: GTA_CLEOMod
 
       - name: Prepare SDK headers
